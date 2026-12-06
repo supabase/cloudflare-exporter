@@ -8,7 +8,9 @@ import (
 	"github.com/lablabs/cloudflare-exporter/converge"
 )
 
-const MaxZonesPerQuery = 10
+// MaxZonesPerQuery is kept small so one slow/timed-out request only drops
+// a couple of zones' data instead of every zone in the fetch.
+const MaxZonesPerQuery = 2
 
 type GQLClient interface {
 	RunGQL(ctx context.Context, req *GQLRequest, dest any) error
