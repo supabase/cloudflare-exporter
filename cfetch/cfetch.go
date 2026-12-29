@@ -230,7 +230,15 @@ query ($zoneIDs: [String!], $startTime: Time!, $endTime: Time!, $limit: Int!) {
 	viewer {
 		zones(filter: { zoneTag_in: $zoneIDs }) {
 			zoneTag
-			httpRequestsAdaptiveGroups(limit: $limit, filter: { datetime_geq: $startTime, datetime_lt: $endTime }, orderBy: [datetimeMinute_ASC]) {
+			httpRequestsAdaptiveGroups(
+				limit: $limit,
+				filter: {
+					datetime_geq: $startTime,
+					datetime_lt: $endTime,
+					requestSource: "eyeball"
+				},
+				orderBy: [datetimeMinute_ASC]
+			) {
 				count
 				dimensions {
 					datetimeMinute
